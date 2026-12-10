@@ -3,21 +3,21 @@ import sbt._
 object LibDependencies {
 
   def test(scalaVersion: String): Seq[ModuleID] = Seq(
-    "org.scalatest"          %% "scalatest"                  % "3.2.17"       % Test,
-    "org.scalatestplus"      %% "scalacheck-1-17"            % "3.2.17.0"     % Test,
+    "org.scalatest"          %% "scalatest"                  % "3.2.20"       % Test,
+    "org.scalatestplus"      %% "scalacheck-1-18"            % "3.2.19.0"     % Test,
     "com.vladsch.flexmark"   %  "flexmark-all"               % "0.64.8"       % Test,
-    "ch.qos.logback"         %  "logback-classic"            % "1.5.18"       % Test,
-    "org.scala-lang.modules" %% "scala-parallel-collections" % "1.0.4"        % Test
+    "ch.qos.logback"         %  "logback-classic"            % "1.6.8"        % Test,
+    "org.scala-lang.modules" %% "scala-parallel-collections" % "1.3.0"        % Test
   )
 
   def mongoCommon(scalaVersion: String): Seq[ModuleID] = Seq(
-    "org.mongodb.scala" %% "mongo-scala-driver" % "5.15.0" cross CrossVersion.for3Use2_13,
-    "uk.gov.hmrc"       %% "mdc"                % "0.4.0",
-    "org.slf4j"         %  "slf4j-api"          % "1.7.30"
+    "org.mongodb.scala" %% "mongo-scala-driver" % "5.17.0" cross CrossVersion.for3Use2_13,
+    "uk.gov.hmrc"       %% "mdc"                % "0.5.0",
+    "org.slf4j"         %  "slf4j-api"          % "1.7.36"
   ) ++ test(scalaVersion)
 
   lazy val metrixCommon: Seq[ModuleID] =
-    Seq("io.dropwizard.metrics" % "metrics-graphite" % "3.2.6")
+    Seq("io.dropwizard.metrics5" % "metrics-graphite" % "5.0.8")
 
   def hmrcMongoPlay(playSuffix: String, scalaVersion: String): Seq[ModuleID] = Seq(
     playOrg(playSuffix) %% "play"                     % playVersion(playSuffix),
@@ -32,7 +32,7 @@ object LibDependencies {
 
   def hmrcMongoMetrixPlay(playSuffix: String): Seq[ModuleID] = Seq(
     "io.dropwizard.metrics" %  "metrics-core"    % "4.2.22", // version chosen for compatibility with bootstrap-play
-    "org.scalatestplus"     %% "mockito-4-11"    % "3.2.17.0" % Test
+    "org.scalatestplus"     %% "mockito-5-12"    % "3.2.19.0" % Test
   )
 
   def hmrcMongoWorkItemRepoPlay(playSuffix: String): Seq[ModuleID] =
@@ -40,7 +40,7 @@ object LibDependencies {
 
   private def playVersion(playSuffix: String) =
     playSuffix match {
-      case "play-30" => "3.0.9"
+      case "play-30" => "3.0.12"
     }
 
   private def playOrg(playSuffix: String) =
@@ -51,7 +51,7 @@ object LibDependencies {
   private def scalatestVersion(playSuffix: String) =
     // version chosen for compatibility with scalatestplus-play
     playSuffix match {
-      case "play-30" => "3.2.17"
+      case "play-30" => "3.2.20"
     }
 
   private def flexmarkAllVersion(playSuffix: String) =
